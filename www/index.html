@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pede Aí">
+<link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ee4d2d">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<style>
+    html, body {
+        touch-action: manipulation;
+        -webkit-text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+    button, .filter-chip, .nav-item, .banner-box, .product-card {
+        touch-action: manipulation;
+        cursor: pointer;
+    }
+</style>
+    <title>Pede Aí | Super Vitrine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="overlay.css">
+    <link rel="stylesheet" href="anuncios.css">
+    <script src="overlay.js"></script>
+
+    <style>
+        :root { 
+            --shopee-orange: #ee4d2d; 
+            --bg-gray: #f8f9fa; 
+            --food-red: #ea1d2c; 
+            --used-blue: #0077ff; 
+            --text-main: #222;
+            --text-muted: #666;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            --radius-main: 12px;
+            /* Cor de fundo neutra para o container da imagem */
+            --bg-image-container: #fcfcfc; 
+        }
+        
+        html {
+            background: var(--bg-gray);
+        }
+
+        body { 
+            margin: 0; 
+            background: var(--bg-gray); 
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; 
+            padding-bottom: calc(env(safe-area-inset-bottom) + 90px); 
+            color: var(--text-main);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        
+        header { 
+    background: var(--shopee-orange); 
+    padding: 10px 16px 12px; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    isolation: auto;
+}
+        .header-top { display: flex; justify-content: space-between; align-items: center; color: white; max-width: 1200px; margin: 0 auto; }
+        
+        .logo-container { 
+            display: flex; 
+            align-items: center; 
+            gap: 7px; 
+            font-size: 19px; 
+            font-weight: 900; 
+            letter-spacing: -0.6px;
+        }
+        .logo-container i { font-size: 16px; opacity: 0.9; }
+
+        .header-top a { font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 5px 12px; border-radius: 20px; color: white; text-decoration: none; }
+        
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: 1200px;
+            margin: 10px auto 0;
+        }
+
+        .search-box { 
+            background: rgba(255,255,255,1); 
+            display: flex; 
+            align-items: center; 
+            padding: 8px 12px; 
+            border-radius: 10px; 
+            flex: 1;
+            min-width: 0;
+        }
+        .search-box input { border: none; outline: none; width: 100%; margin-left: 9px; font-size: 14px; color: #333; }
+        .search-box i { font-size: 13px; }
+
+        .featured-strip { 
+            background: var(--shopee-orange); 
+            padding: 8px 0 14px; 
+            overflow: hidden; 
+            position: relative;
+            max-height: 140px; 
+        }
+        body.mode-restaurants .featured-strip { background: var(--food-red); }
+        body.mode-classifieds .featured-strip { background: var(--used-blue); }
+        
+        .carousel-track { 
+            display: flex; 
+            gap: 12px; 
+            padding: 0 16px; 
+            overflow-x: auto; 
+            scrollbar-width: none; 
+            -webkit-overflow-scrolling: touch; 
+        }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        
+        .banner-box { 
+            width: 110px; 
+            height: 110px; 
+            min-width: 110px;
+            background: transparent; 
+            border-radius: 12px; 
+            overflow: hidden; 
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15); 
+            position: relative;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+        .banner-box img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: fill; /* Força a imagem gerada pelo Cloudinary a ocupar o box todo */
+        }
+        
+        .banner-overlay {
+            position: absolute; 
+            bottom: 6px; 
+            right: 6px;
+        }
+        .banner-price { 
+            font-size: 10px; 
+            font-weight: 700; 
+            background: rgba(0, 0, 0, 0.7); 
+            color: #fff; 
+            padding: 3px 7px;
+            border-radius: 4px;
+        }
+
+        .filter-toggle-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.32);
+            color: white;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 0 14px;
+            height: 38px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            transition: background 0.15s ease, transform 0.1s ease;
+        }
+        .filter-toggle-btn i { font-size: 13px; opacity: 0.95; }
+        .filter-toggle-btn span { display: none; }
+        .filter-toggle-btn:active { background: rgba(255,255,255,0.3); transform: scale(0.96); }
+        @media (min-width: 380px) {
+            .filter-toggle-btn span { display: inline; }
+        }
+
+        .filter-modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 5000;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        .filter-modal-overlay.show { display: flex; }
+        .filter-modal-sheet {
+            background: white;
+            width: 100%;
+            max-width: 560px;
+            border-radius: 20px 20px 0 0;
+            padding: 18px 18px calc(env(safe-area-inset-bottom) + 18px);
+            max-height: 70vh;
+            overflow-y: auto;
+            animation: filterSheetUp 0.22s ease-out;
+        }
+        @keyframes filterSheetUp {
+            from { transform: translateY(16px); opacity: 0.6; }
+            to   { transform: translateY(0); opacity: 1; }
+        }
+        .filter-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+        .filter-modal-title { font-size: 16px; font-weight: 800; color: var(--text-main); }
+        .filter-modal-close {
+            background: #f2f2f2;
+            border: none;
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            color: #666;
+            font-size: 14px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer;
+        }
+
+        .quick-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-chip { 
+            display: inline-block; padding: 9px 18px; background: #f2f2f2; 
+            border-radius: 20px; font-size: 13px; font-weight: 500; color: #555; 
+            cursor: pointer;
+        }
+        .filter-chip.active { background: var(--shopee-orange); color: white; }
+        body.mode-restaurants .filter-chip.active { background: var(--food-red); }
+        body.mode-classifieds .filter-chip.active { background: var(--used-blue); }
+
+        .promo-banner {
+            margin: 0;
+            padding: 0;
+            position: relative;
+            z-index: 1;
+        }
+        .promo-banner-inner {
+            position: relative;
+            overflow: hidden;
+            border-radius: 0;
+            padding: 12px 16px;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            animation: promoPulse 3s ease-in-out infinite;
+        }
+
+        /* ---- Tema Produtos (laranja / compras) ---- */
+        body.mode-products .promo-banner-inner {
+            background: linear-gradient(120deg, #ff7a54 0%, #ee4d2d 45%, #c93212 100%);
+            box-shadow: 0 8px 18px rgba(216,57,15,0.30), inset 0 1px 0 rgba(255,255,255,0.18);
+        }
+        body.mode-products .promo-banner-inner::before {
+            background: linear-gradient(to bottom, var(--shopee-orange) 0%, rgba(238,77,45,0) 100%);
+        }
+        /* ---- Tema Gourmet (vermelho / comida) ---- */
+        body.mode-restaurants .promo-banner-inner {
+            background: linear-gradient(120deg, #ffb15e 0%, #ea1d2c 48%, #7d0f16 100%);
+            box-shadow: 0 8px 18px rgba(125,15,22,0.32), inset 0 1px 0 rgba(255,255,255,0.18);
+        }
+        body.mode-restaurants .promo-banner-inner::before {
+            background: linear-gradient(to bottom, var(--food-red) 0%, rgba(234,29,44,0) 100%);
+        }
+        .promo-banner-inner::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 22px;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .promo-banner-glow, .promo-banner-badge, .promo-banner-deco {
+            z-index: 1;
+        }
+
+        /* O tema Anúncios não possui banner de promoções */
+        body.mode-classifieds .promo-banner { display: none !important; }
+
+        /* Cada tema mostra apenas o banner correspondente à sua identidade */
+        .promo-theme-products, .promo-theme-gourmet { display: none; }
+        body.mode-products .promo-theme-products { display: flex; }
+        body.mode-restaurants .promo-theme-gourmet { display: flex; }
+
+        @keyframes promoPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.006); }
+        }
+        .promo-banner-inner::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -60%;
+            width: 35%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(255,255,255,0.32), transparent);
+            transform: skewX(-20deg);
+            animation: promoShine 3.6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes promoShine {
+            0%   { left: -60%; }
+            55%  { left: 130%; }
+            100% { left: 130%; }
+        }
+        .promo-banner-glow {
+            position: absolute;
+            width: 110px; height: 110px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.35), transparent 70%);
+            top: -36px; right: -24px;
+            filter: blur(2px);
+            animation: promoGlow 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes promoGlow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.1); }
+        }
+        .promo-banner-deco {
+            position: absolute;
+            inset: 0;
+            display: block;
+            opacity: 0.92;
+            pointer-events: none;
+        }
+        .promo-banner-deco svg { display: block; position: absolute; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.18)); }
+        .promo-banner-deco .promo-deco-1 {
+            bottom: 4px;
+            right: 34px;
+            opacity: 0.8;
+            animation: decoFloat 3.4s ease-in-out infinite;
+        }
+        .promo-banner-deco .promo-deco-2 {
+            top: 40px;
+            right: 8px;
+            opacity: 0.5;
+            animation: decoFloat 3.4s ease-in-out 0.5s infinite;
+        }
+        .promo-banner-deco .promo-deco-3 {
+            top: 50%;
+            right: 4px;
+            transform: translateY(-50%);
+            opacity: 0.85;
+            animation: decoFloatMid 3.4s ease-in-out 1s infinite;
+        }
+        @keyframes decoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        @keyframes decoFloatMid {
+            0%, 100% { transform: translateY(-50%); }
+            50% { transform: translateY(calc(-50% - 3px)); }
+        }
+        .promo-banner-deco-left {
+            inset: 0;
+            display: block;
+        }
+        .promo-banner-deco-left .promo-deco-left-1 {
+            top: 6px;
+            left: 10px;
+            position: absolute;
+            opacity: 0.6;
+            animation: decoPulseRotate 3.8s ease-in-out infinite;
+        }
+        .promo-banner-deco-left .promo-deco-left-2 {
+            bottom: 6px;
+            left: 16px;
+            position: absolute;
+            opacity: 0.85;
+            animation: decoFadeRotate 4.2s ease-in-out 0.6s infinite;
+        }
+        @keyframes decoPulseRotate {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
+            50% { transform: scale(1.12) rotate(6deg); opacity: 1; }
+        }
+        @keyframes decoFadeRotate {
+            0%, 100% { transform: rotate(0deg); opacity: 0.55; }
+            50% { transform: rotate(-8deg); opacity: 0.95; }
+        }
+        .promo-banner-badge {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.22);
+            border: 1px solid rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 900;
+            backdrop-filter: blur(4px);
+            animation: percentSpin 5s ease-in-out infinite;
+        }
+        @keyframes percentSpin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(10deg) scale(1.06); }
+        }
+        .promo-banner-content {
+            position: relative;
+            z-index: 2;
+            max-width: 88%;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        @media (max-width: 360px) {
+            .promo-banner-content { max-width: 82%; }
+            .promo-banner-deco svg { transform: scale(0.8); }
+        }
+        .promo-banner-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: rgba(255,255,255,0.22);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+        .promo-banner-title {
+            color: white;
+            font-size: 14.5px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 2px;
+            min-height: 19px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .promo-banner-title.fade { opacity: 0; transform: translateY(4px); }
+        .promo-banner-subtitle {
+            color: rgba(255,255,255,0.92);
+            font-size: 11px;
+            margin-bottom: 8px;
+            line-height: 1.3;
+            text-align: center;
+        }
+        .promo-banner-cta {
+            display: inline-block;
+            background: white;
+            color: var(--shopee-orange);
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            padding: 6px 13px;
+            border-radius: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+        body.mode-restaurants .promo-banner-cta { color: var(--food-red); }
+
+        .container { max-width: 1200px; margin: 16px auto; padding: 0 12px; }
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; contain: layout; }
+
+        .skeleton-card { background: white; border-radius: var(--radius-main); overflow: hidden; box-shadow: var(--card-shadow); border: 1px solid #f0f0f0; }
+        .skeleton-img { width: 100%; height: 260px; background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 37%, #f0f0f0 63%); background-size: 400% 100%; animation: skeletonShine 1.4s ease infinite; }
+        .skeleton-line { height: 12px; margin: 12px; border-radius: 6px; background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 37%, #f0f0f0 63%); background-size: 400% 100%; animation: skeletonShine 1.4s ease infinite; }
+        .skeleton-line.short { width: 50%; }
+        @keyframes skeletonShine { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+        .skeleton-banner { width: 110px; height: 110px; min-width: 110px; border-radius: 12px; flex-shrink: 0; background: linear-gradient(90deg, rgba(255,255,255,0.25) 25%, rgba(255,255,255,0.4) 37%, rgba(255,255,255,0.25) 63%); background-size: 400% 100%; animation: skeletonShine 1.4s ease infinite; }
+        .skeleton-chip { display: inline-block; width: 78px; height: 32px; border-radius: 20px; margin-left: 10px; background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 37%, #f0f0f0 63%); background-size: 400% 100%; animation: skeletonShine 1.4s ease infinite; vertical-align: middle; }
+
+        .product-card { 
+            background: white; border-radius: var(--radius-main); overflow: hidden; 
+            box-shadow: var(--card-shadow); border: 1px solid #f0f0f0; 
+            display: flex; flex-direction: column;
+        }
+
+        /* AJUSTE CIRÚRGICO: Container da Imagem */
+        .img-box { 
+            width: 100%; 
+            height: 235px;
+            background-color: var(--bg-image-container); 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 1px solid #f9f9f9;
+            position: relative;
+        }
+        .img-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    .gourmet-img-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+              .img-box img { 
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    background: #fcfcfc;
+    transition: 0.2s ease;
+}
+
+        .card-body { padding: 12px; flex-grow: 1; display: flex; flex-direction: column; }
+        .p-name { font-size: 13px; font-weight: 500; color: #444; height: 36px; line-height: 1.4; margin-bottom: 6px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+        .p-price { color: var(--shopee-orange); font-size: 18px; font-weight: 800; margin-top: auto; }
+        
+        .btn-add-main {
+            width: 100%; background: #fff; border: 1.5px solid #eee; padding: 10px; 
+            border-radius: 8px; margin-top: 10px; font-weight: 700; color: #444; 
+            font-size: 11px; text-transform: uppercase;
+        }
+
+        .gourmet-card {
+    background: white;
+    border-radius: 16px;
+    overflow: visible; /* <<< AQUI É O PONTO PRINCIPAL */
+    box-shadow: var(--card-shadow);
+    border: 1px solid #f0f0f0;
+    position: relative;
+}
+        
+        /* AJUSTE CIRÚRGICO: Gourmet Img Box */
+        .gourmet-img-box { 
+            width: 100%; 
+            height: 190px; 
+            background-color: var(--bg-image-container);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top-left-radius: 16px;
+            border-top-right-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+        .gourmet-img-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        /* Estilo removido para permitir controle inline via JS */
+    
+        .gourmet-body { padding: 14px; background: white; }
+        .gourmet-name { font-size: 15px; font-weight: 700; color: #222; margin-bottom: 4px; }
+        .gourmet-price { color: var(--food-red); font-size: 17px; font-weight: 800; }
+
+        .bottom-nav { 
+            position: fixed; bottom: 0; left: 0; right: 0; 
+            background: rgba(255, 255, 255, 0.94); display: flex; justify-content: space-around; 
+            padding: 8px 0 calc(env(safe-area-inset-bottom) + 8px); 
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.06); border-top: 1px solid #f0f0f0;
+            z-index: 2000;
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+        }
+        .nav-item { color: #888; border: none; background: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10px; font-weight: 600; flex: 1; }
+        .nav-item i { font-size: 20px; }
+        .nav-item.active { color: var(--shopee-orange); }
+
+        body.mode-restaurants header, body.mode-restaurants .featured-strip { background: var(--food-red); }
+        body.mode-restaurants .nav-item.active { color: var(--food-red); }
+        body.mode-restaurants .filter-chip.active { background: var(--food-red); }
+        
+        body.mode-classifieds header, body.mode-classifieds .featured-strip { background: var(--used-blue); }
+        body.mode-classifieds .nav-item.active { color: var(--used-blue); }
+
+        /* Estilo do Menu de Denúncia */
+        .report-menu-container { position: relative; display: flex; justify-content: flex-end; margin-top: 6px; z-index: 10; }
+        .btn-report-trigger { 
+    background: transparent; border: none; width: 32px; height: 32px; 
+    border-radius: 6px; display: flex; align-items: center; justify-content: center; 
+    color: #aaa; font-size: 18px; letter-spacing: 1px;
+        }
+        .report-dropdown {
+            display: none;
+        }
+        .report-popup-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.45); z-index: 99999; align-items: center; justify-content: center;
+            backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
+            animation: reportPopupFade 0.18s ease-out;
+        }
+        .report-popup-overlay.show { display: flex; }
+        @keyframes reportPopupFade { from { opacity: 0; } to { opacity: 1; } }
+        .report-popup-card {
+            background: rgba(255,255,255,0.98); border-radius: 14px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25); border: 1px solid #eee;
+            min-width: 200px; overflow: hidden;
+            animation: reportPopupScale 0.18s cubic-bezier(0.2, 0.9, 0.3, 1);
+        }
+        @keyframes reportPopupScale { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .report-item {
+            padding: 14px 18px; font-size: 14px; color: #333; display: flex;
+            align-items: center; gap: 10px; font-weight: 600;
+        }
+        .report-item:active { background: #f5f5f5; }
+        .report-item i { color: #ff3b30; font-size: 14px; }
+        
+        .product-card, .gourmet-card { position: relative; }
+    </style>
+    <style>
+    /* Elimina flash branco do fundo do html durante troca de conteúdo */
+    html {
+        background: #f8f9fa;  /* mesmo valor da variável --bg-gray */
+    }
+</style>
+    <meta name="view-transition" content="same-origin">
+    <style>
+        /* View Transitions cross-document: slide horizontal entre index e vitrine.
+           Onde o navegador não suporta a API, estas regras simplesmente não
+           se aplicam e a navegação volta a ser exatamente a atual — sem overlay,
+           sem regressão. Nenhum JS adicional é necessário. */
+        @media (prefers-reduced-motion: no-preference) {
+            ::view-transition-old(root) {
+                animation: pedeaiSlideOut 0.32s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+            }
+            ::view-transition-new(root) {
+                animation: pedeaiSlideIn 0.32s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+            }
+        }
+        @keyframes pedeaiSlideOut {
+            from { transform: translateX(0); }
+            to   { transform: translateX(-28%); opacity: 0.55; }
+        }
+        @keyframes pedeaiSlideIn {
+            from { transform: translateX(100%); }
+            to   { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body data-index-page="true" class="mode-products">
+    <script>
+        (function() {
+            // Controle de splash: exibe apenas uma vez por sessão.
+            // Usa classe no <body>, pois a div da splash ainda não existe
+            // no DOM neste ponto do parsing — getElementById aqui sempre falhava.
+            if (sessionStorage.getItem('splashExibido') === 'true') {
+                document.body.classList.add('skip-splash');
+            }
+
+            // Watchdog: se em 10s o grid ainda só tiver o skeleton inicial
+            // (index.js falhou ao executar por completo), mostra erro com recarregar
+            // em vez de deixar a tela parecendo quebrada para sempre.
+            setTimeout(function() {
+                var skel = document.querySelector('#grid-produtos [data-skeleton]');
+                if (skel) {
+                    var grid = document.getElementById('grid-produtos');
+                    if (grid) {
+                        grid.innerHTML = '<div style="grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 64px 24px; text-align: center; min-height: 300px;">' +
+                            '<p style="font-size: 18px; font-weight: 700; color: #1c1c1e; margin: 0 0 8px 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">Não foi possível carregar</p>' +
+                            '<p style="font-size: 14px; color: #8e8e93; margin: 0 0 28px 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">Toque para tentar novamente</p>' +
+                            '<button onclick="window.location.reload()" style="background: #0077ff; color: #fff; border: none; border-radius: 14px; padding: 14px 32px; font-size: 15px; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, sans-serif;">Recarregar</button>' +
+                            '</div>';
+                    }
+                    var splash = document.getElementById('pedeai-splash');
+                    if (splash) splash.remove();
+                }
+            }, 10000);
+        })();
+    </script>
+    <div id="pedeai-splash" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ee4d2d; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; transition: opacity 0.4s ease-out, visibility 0.4s;">
+        <div style="text-align: center;">
+            <div style="font-size: 50px; color: white; margin-bottom: 20px; animation: pulse 1.5s infinite ease-in-out;">
+                <i class="fas fa-bag-shopping"></i>
+            </div>
+            <div style="color: white; font-size: 24px; font-weight: 900; letter-spacing: -1px; font-family: 'Inter', sans-serif;">
+                Pede Aí
+            </div>
+            <div class="splash-loader" style="margin-top: 30px; display: flex; gap: 8px; justify-content: center;">
+                <span class="dot" style="width: 8px; height: 8px; background: white; border-radius: 50%; animation: splashDots 1.4s infinite both;"></span>
+                <span class="dot" style="width: 8px; height: 8px; background: white; border-radius: 50%; animation: splashDots 1.4s infinite both 0.2s;"></span>
+                <span class="dot" style="width: 8px; height: 8px; background: white; border-radius: 50%; animation: splashDots 1.4s infinite both 0.4s;"></span>
+            </div>
+        </div>
+    </div>
+    <div id="overlayTransicaoSaida" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ee4d2d; z-index: 9998; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.18s ease-out;">
+        <div style="text-align: center;">
+            <div style="font-size: 50px; color: white; margin-bottom: 20px; animation: pulse 1.5s infinite ease-in-out;">
+                <i class="fas fa-bag-shopping"></i>
+            </div>
+            <div style="color: white; font-size: 24px; font-weight: 900; letter-spacing: -1px; font-family: 'Inter', sans-serif;">
+                Pede Aí
+            </div>
+            <div class="splash-loader" style="margin-top: 30px; display: flex; gap: 8px; justify-content: center;">
+                <span class="dot" style="width: 8px; height: 8px; background: white; border-radius: 50%; animation: splashDots 1.4s infinite both;"></span>
+                <span class="dot" style="width: 8px; height: 8px; background: white; border-radius: 50%; animation: splashDots 1.4s infinite both 0.2s;"></span>
+                <span class="dot" style="width: 8px; height: 8px; background: white; border-radius: 50%; animation: splashDots 1.4s infinite both 0.4s;"></span>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+        @keyframes splashDots {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1.0); }
+        }
+        .splash-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        body.skip-splash #pedeai-splash { display: none !important; }
+    </style>
+
+    <header id="dynamicHeader" style="padding-top: calc(env(safe-area-inset-top) + 12px);">
+        <div class="header-top">
+            <span id="main-logo" class="logo-container">
+                <i class="fas fa-bag-shopping"></i>
+                Pede Aí
+            </span>
+            <a href="login.html">QUERO VENDER</a>
+        </div>
+        <div class="search-row">
+            <div class="search-box">
+                <i class="fas fa-search" style="color: #bbb;"></i>
+                <input type="text" id="inputBusca" placeholder="Busque produtos ou pratos..." enterkeyhint="search" style="font-size: 16px; -webkit-appearance: none;">
+            </div>
+            <button type="button" class="filter-toggle-btn" onclick="window.abrirFiltroModal()">
+                <i class="fas fa-sliders"></i><span>Filtros</span>
+            </button>
+        </div>
+    </header>
+
+    <div id="filterModalOverlay" class="filter-modal-overlay" onclick="if(event.target===this) window.fecharFiltroModal()">
+        <div class="filter-modal-sheet">
+            <div class="filter-modal-header">
+                <span class="filter-modal-title">Filtrar produtos</span>
+                <button type="button" class="filter-modal-close" onclick="window.fecharFiltroModal()">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div class="quick-filters" id="chipContainer" data-skeleton="true">
+                <span class="skeleton-chip"></span><span class="skeleton-chip"></span><span class="skeleton-chip"></span><span class="skeleton-chip"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-strip" id="featuredStrip"
+     style="contain: layout paint;">
+        <div class="carousel-track" id="carouselTrack" data-skeleton="true" style="-webkit-overflow-scrolling: touch;">
+            <div class="skeleton-banner"></div>
+            <div class="skeleton-banner"></div>
+            <div class="skeleton-banner"></div>
+        </div>
+    </div>
+
+    <div class="promo-banner" id="promoBanner">
+
+        <!-- Banner tema PRODUTOS: sacolas, etiqueta, presente, desconto -->
+        <div class="promo-banner-inner promo-theme-products" onclick="window.abrirPromoBanner()">
+            <div class="promo-banner-glow"></div>
+            <div class="promo-banner-badge">%</div>
+
+            <div class="promo-banner-content">
+                <span class="promo-banner-tag">Oferta especial</span>
+                <div class="promo-banner-title" id="promoBannerTitleProdutos">🔥 Promoções do dia</div>
+                <div class="promo-banner-subtitle">Economize hoje! Confira os produtos em oferta.</div>
+                <span class="promo-banner-cta">VER OFERTAS</span>
+            </div>
+
+            <div class="promo-banner-deco promo-banner-deco-left" aria-hidden="true">
+                <svg class="promo-deco-left-1" width="20" height="20" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="7" width="14" height="4" rx="2" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.8)" stroke-width="1.1"/>
+                    <path d="M17 9h3l1 2-1 2h-3" stroke="rgba(255,255,255,0.8)" stroke-width="1.1" fill="rgba(255,255,255,0.18)"/>
+                    <circle cx="7" cy="9" r="0.9" fill="rgba(255,255,255,0.9)"/>
+                </svg>
+                <svg class="promo-deco-left-2" width="17" height="17" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 4c3 2 7 4 7 9a7 7 0 0 1-14 0c0-5 4-7 7-9z" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.75)" stroke-width="1.1"/>
+                </svg>
+            </div>
+
+            <div class="promo-banner-deco" aria-hidden="true">
+                <svg class="promo-deco-1" width="30" height="30" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 8h12l-1 12.5a1.5 1.5 0 0 1-1.5 1.5h-8a1.5 1.5 0 0 1-1.5-1.5L6 8z" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="rgba(255,255,255,0.85)" stroke-width="1.2" fill="none"/>
+                </svg>
+                <svg class="promo-deco-2" width="23" height="23" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 8h12l-1 12.5a1.5 1.5 0 0 1-1.5 1.5h-8a1.5 1.5 0 0 1-1.5-1.5L6 8z" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"/>
+                    <path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" fill="none"/>
+                </svg>
+                <svg class="promo-deco-3" width="27" height="27" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="10" width="16" height="10" rx="1.2" fill="rgba(255,255,255,0.26)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+                    <rect x="4" y="7" width="16" height="3.5" rx="1" fill="rgba(255,255,255,0.32)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+                    <path d="M12 7v13" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+                    <path d="M12 7c-1.5 0-3-1-3-2.5S10 2 11 2.5 12 5 12 7z" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+                    <path d="M12 7c1.5 0 3-1 3-2.5S14 2 13 2.5 12 5 12 7z" fill="rgba(255,255,255,0.3)" stroke="rgba(255,255,255,0.85)" stroke-width="1"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Banner tema GOURMET: hambúrguer, pizza, bebida -->
+        <div class="promo-banner-inner promo-theme-gourmet" onclick="window.abrirPromoBanner()">
+            <div class="promo-banner-glow"></div>
+            <div class="promo-banner-badge"><i class="fas fa-motorcycle" style="font-size:12px;"></i></div>
+
+            <div class="promo-banner-content">
+                <span class="promo-banner-tag">Fome agora?</span>
+                <div class="promo-banner-title" id="promoBannerTitleGourmet">🍔 Ofertas do Gourmet</div>
+                <div class="promo-banner-subtitle">Peça já e aproveite descontos especiais.</div>
+                <span class="promo-banner-cta">VER OFERTAS</span>
+            </div>
+
+            <div class="promo-banner-deco promo-banner-deco-left" aria-hidden="true">
+                <svg class="promo-deco-left-1" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                    <path d="M6 8h11v6a5.5 5.5 0 0 1-5.5 5.5v0A5.5 5.5 0 0 1 6 14V8z" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.78)" stroke-width="1.1"/>
+                    <path d="M17 9.5h1.8a2 2 0 0 1 0 4H17" stroke="rgba(255,255,255,0.78)" stroke-width="1.1" fill="none"/>
+                    <path d="M9 4.5c.3.7-.3 1-.3 1.7M12 4.2c.3.7-.3 1-.3 1.7" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+                </svg>
+                <svg class="promo-deco-left-2" width="16" height="16" viewBox="0 0 24 24" fill="none">
+                    <ellipse cx="12" cy="9" rx="8" ry="4.5" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.75)" stroke-width="1.1"/>
+                    <path d="M4 9c0 4 3.5 9 8 9s8-5 8-9" stroke="rgba(255,255,255,0.6)" stroke-width="1" fill="none"/>
+                </svg>
+            </div>
+
+            <div class="promo-banner-deco" aria-hidden="true">
+                <svg class="promo-deco-1" width="27" height="27" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 10a8 8 0 0 1 16 0z" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+                    <rect x="3" y="10" width="18" height="2.4" rx="1.2" fill="rgba(255,255,255,0.85)"/>
+                    <path d="M4.5 14h15l-1 3.5a2 2 0 0 1-1.9 1.5H7.4a2 2 0 0 1-1.9-1.5L4.5 14z" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+                </svg>
+                <svg class="promo-deco-2" width="26" height="26" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3 21 20H3z" fill="rgba(255,255,255,0.24)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2" stroke-linejoin="round"/>
+                    <circle cx="12" cy="12" r="1.1" fill="rgba(255,255,255,0.9)"/>
+                    <circle cx="10" cy="15.5" r="1" fill="rgba(255,255,255,0.9)"/>
+                    <circle cx="14.5" cy="15" r="1" fill="rgba(255,255,255,0.9)"/>
+                </svg>
+                <svg class="promo-deco-3" width="20" height="26" viewBox="0 0 24 30" fill="none">
+                    <path d="M7 4h10l-1.2 8.5a3.8 3.8 0 0 1-3.8 3.3v0a3.8 3.8 0 0 1-3.8-3.3L7 4z" fill="rgba(255,255,255,0.26)" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+                    <path d="M12 15.8v9.2M9 25h6" stroke="rgba(255,255,255,0.85)" stroke-width="1.2"/>
+                </svg>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="container" id="products-container">
+        <div id="grid-produtos" class="grid-container" data-skeleton="true">
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+            <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div></div>
+        </div>
+    </div>
+
+    <!-- Microapp Anúncios: fora do fluxo de products/gourmet, isolado do sticky -->
+    <div id="classifieds-root" style="display:none;"></div>
+
+    <nav class="bottom-nav">
+    <button id="nav-products" class="nav-item active" onclick="setAppMode('products', this)">
+        <i class="fas fa-shopping-bag"></i><span>Produtos</span>
+    </button>
+    <button id="nav-restaurants" class="nav-item" onclick="setAppMode('restaurants', this)">
+        <i class="fas fa-utensils"></i><span>Gourmet</span>
+    </button>
+    <button id="nav-classifieds" class="nav-item" onclick="setAppMode('classifieds', this)">
+        <i class="fas fa-bullhorn"></i><span>Anúncios</span>
+    </button>
+    <button id="nav-cart" class="nav-item" onclick="window.abrirModalCarrinho()">
+    <i class="fas fa-shopping-cart"></i>
+    <span>Carrinho</span>
+    <span id="cart-badge-nav" class="cart-badge-nav" style="display: none;">0</span>
+</button>
+</nav>
+
+<!-- CSS para esconder o botão flutuante antigo e estilizar o badge -->
+<style>
+    /* Esconde qualquer botão flutuante de carrinho existente */
+    .cart-floating, #floating-cart, .cart-float, [data-cart-float], .carrinho-flutuante, #cartFloat {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+
+    .cart-badge-nav {
+    position: absolute;
+    top: 0px;
+    right: 12px;
+    background-color: #ff3b30;
+    color: white;
+    border-radius: 20px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: bold;
+    min-width: 18px;
+    text-align: center;
+    line-height: 1.3;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+    .bottom-nav .nav-item {
+        position: relative;
+    }
+
+    /* Oculta o carrinho flutuante APENAS no index */
+    #carrinho-flutuante {
+        display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+    }
+</style>
+
+<!-- Mantenha o install-container se ele existir fora do nav -->
+<div id="install-container" style="display:none; padding: 10px; background: #fff; border-top: 1px solid #eee; position: fixed; bottom: 70px; width: 100%; z-index: 1900; text-align: center;">
+    <button id="btnInstall" style="background: var(--shopee-orange); color: white; border: none; padding: 10px 20px; border-radius: 20px; font-weight: bold; width: 90%;">
+        <i class="fas fa-download"></i> INSTALAR APLICATIVO
+    </button>
+</div>
+
+    <script type="module" src="./index.js"></script>
+    <script type="module" src="./carrinho.js"></script>
+    <script type="module" src="./classifieds-app.js"></script>
+    <script src="./overlay.js"></script>
+
+    <script>
+        // Abre/fecha o modal de filtros. Não cria nenhuma lógica de filtro nova —
+        // o conteúdo do modal é o mesmo #chipContainer já populado por
+        // renderizarFiltros() em index.js, apenas reposicionado visualmente.
+        window.abrirFiltroModal = function() {
+            const overlay = document.getElementById('filterModalOverlay');
+            if (overlay) overlay.classList.add('show');
+        };
+        window.fecharFiltroModal = function() {
+            const overlay = document.getElementById('filterModalOverlay');
+            if (overlay) overlay.classList.remove('show');
+        };
+
+        // O banner de promoções é apenas um segundo caminho para o mesmo
+        // filtro "Promoção" que já existe nos chips — reusa window.filtrarPorPalavra
+        // (definida em index.js) em vez de duplicar a lógica de filtragem.
+        // Ao clicar, o filtro é aplicado e o banner some (ver observer abaixo),
+        // deixando a tela: Pesquisa → Carrossel → Produtos em promoção.
+        window.abrirPromoBanner = function() {
+            const chipPromocao = document.querySelector('#chipContainer .filter-chip[data-chip-nome="Promoção"]');
+            if (chipPromocao && window.filtrarPorPalavra) {
+                window.filtrarPorPalavra('Promoção', chipPromocao);
+            }
+        };
+
+        // Mostra/esconde o banner de promoções puramente por CSS, com base em
+        // qual chip está com a classe "active" (classe já controlada por
+        // index.js/filtrarPorPalavra — aqui apenas observamos, sem alterar nada).
+        // O banner some quando o chip ativo é "Promoção" e volta a aparecer em
+        // qualquer outro filtro (incluindo "Todos").
+        (function() {
+            const promoBanner = document.getElementById('promoBanner');
+            const chipContainer = document.getElementById('chipContainer');
+            if (!promoBanner || !chipContainer) return;
+
+            function atualizarVisibilidadeBanner() {
+                const chipAtivo = chipContainer.querySelector('.filter-chip.active');
+                const nomeChipAtivo = chipAtivo ? chipAtivo.getAttribute('data-chip-nome') : null;
+                const filtroPromocaoAtivo = nomeChipAtivo === 'Promoção';
+                promoBanner.style.display = filtroPromocaoAtivo ? 'none' : '';
+            }
+
+            atualizarVisibilidadeBanner();
+
+            const observer = new MutationObserver(atualizarVisibilidadeBanner);
+            observer.observe(chipContainer, {
+                attributes: true,
+                attributeFilter: ['class'],
+                subtree: true,
+                childList: true
+            });
+
+            // Reavalia também quando o modo muda (chips são re-renderizados do zero)
+            window.addEventListener('changeMode', function() {
+                setTimeout(atualizarVisibilidadeBanner, 0);
+            });
+        })();
+
+        // Alternância puramente visual das mensagens dos banners de promoções
+        // (um conjunto de frases para Produtos, outro para Gourmet).
+        // Não interfere em filtros, Firestore ou qualquer outra lógica —
+        // apenas troca o texto exibido nos títulos a cada intervalo.
+        (function() {
+            const mensagensProdutos = [
+                '🔥 Promoções do dia',
+                '💸 Economize hoje',
+                '🛍️ Confira as melhores ofertas',
+                '🎁 Descontos exclusivos',
+                '✨ Destaques da semana'
+            ];
+            const mensagensGourmet = [
+                '🍔 Ofertas do Gourmet',
+                '🍕 Peça sua comida favorita',
+                '🍽️ Confira os restaurantes',
+                '😋 Sabores que você vai amar',
+                '☕ Cafés e sobremesas especiais',
+                '🔥 Promoções do dia'
+            ];
+
+            function iniciarRotacao(elementId, mensagens) {
+                const el = document.getElementById(elementId);
+                if (!el) return;
+                let indice = 0;
+                setInterval(function() {
+                    indice = (indice + 1) % mensagens.length;
+                    el.classList.add('fade');
+                    setTimeout(function() {
+                        el.textContent = mensagens[indice];
+                        el.classList.remove('fade');
+                    }, 300);
+                }, 3200);
+            }
+
+            iniciarRotacao('promoBannerTitleProdutos', mensagensProdutos);
+            iniciarRotacao('promoBannerTitleGourmet', mensagensGourmet);
+        })();
+
+        // Fecha o modal ao escolher um chip, sem alterar a lógica de filtragem
+        // em si (que continua inteiramente em window.filtrarPorPalavra).
+        document.getElementById('chipContainer')?.addEventListener('click', function(e) {
+            if (e.target.closest('.filter-chip')) {
+                window.fecharFiltroModal();
+            }
+        });
+
+        function setAppMode(mode, element) {
+            if (element.classList.contains('active')) return;
+
+            if (window.IosOverlayManager) {
+                if (mode === 'classifieds') {
+                    window.IosOverlayManager.show('anuncios');
+                } else {
+                    window.IosOverlayManager.show(mode === 'restaurants' ? 'gourmet' : 'produtos');
+                }
+            }
+
+            // Status bar branca enquanto o overlay cobre a tela — elimina a faixa colorida do topo
+            const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeColorMeta) {
+                themeColorMeta.setAttribute('content', '#ffffff');
+            }
+
+            // Overlay cobre a tela no Frame N+1 — DOM só muda no Frame N+2
+    requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+element.classList.add('active');
+document.body.className = 'mode-' + mode;
+const modoAnterior = sessionStorage.getItem('pedeai_mode');
+sessionStorage.setItem('pedeai_mode', mode);
+// Só invalida o cache DOM ao trocar entre products/restaurants.
+// Ao voltar de classifieds, o cache ainda é válido.
+if (mode !== 'classifieds' && modoAnterior !== 'classifieds') {
+    sessionStorage.removeItem('pedeai_dom_cache');
+}
+
+const featuredStrip   = document.getElementById('featuredStrip');
+const chipContainer   = document.getElementById('chipContainer');
+const gridProdutos    = document.getElementById('products-container');
+const classifiedsRoot = document.getElementById('classifieds-root');
+const navVender       = document.getElementById('nav-vender');
+
+const mainHeader = document.getElementById('dynamicHeader');
+
+if (mode === 'classifieds') {
+    if (mainHeader)      mainHeader.style.display      = 'none';
+    if (featuredStrip)   featuredStrip.style.display   = 'none';
+    if (chipContainer)   chipContainer.style.display   = 'none';
+    if (gridProdutos)    gridProdutos.style.display    = 'none';
+    if (classifiedsRoot) classifiedsRoot.style.display = 'block';
+    if (navVender)       navVender.style.display       = 'flex';
+} else {
+    if (mainHeader)      mainHeader.style.display      = 'block';
+    if (featuredStrip)   featuredStrip.style.display   = 'block';
+    if (chipContainer)   chipContainer.style.display   = 'block';
+    if (gridProdutos)    gridProdutos.style.display    = 'block';
+    if (classifiedsRoot) classifiedsRoot.style.display = 'none';
+    if (navVender)       navVender.style.display       = 'none';
+}
+
+// Dispara o evento de mudança de modo (que recria carrossel, filtros e produtos)
+window.dispatchEvent(new CustomEvent('changeMode', { detail: mode }));
+
+// Mantém o overlay de transição visível por tempo suficiente para a reconstrução do conteúdo
+setTimeout(() => {
+    if (window.IosOverlayManager) window.IosOverlayManager.hideAll();
+    // Restaura a cor do status bar para o novo modo, simultâneo ao overlay sumir
+    if (themeColorMeta) {
+        let finalColor = '#ee4d2d';
+        if (mode === 'restaurants') finalColor = '#ea1d2c';
+        if (mode === 'classifieds') finalColor = '#0077ff';
+        themeColorMeta.setAttribute('content', finalColor);
+    }
+}, 300);
+        });
+    });
+        }
+
+        (function() {
+            const savedMode = sessionStorage.getItem('pedeai_mode');
+            if (savedMode) {
+                document.body.className = 'mode-' + savedMode;
+            }
+
+            // FUNÇÃO PARA REMOVER O SPLASH IMEDIATAMENTE (sem animação)
+            function removerSplashInstantaneo() {
+                const splash = document.getElementById('pedeai-splash');
+                if (splash) {
+                    splash.style.display = 'none';
+                    splash.remove();
+                }
+                // Remove também o overlay de transição de saída, caso o usuário
+                // tenha voltado da vitrine via gesto/botão físico (BFCache),
+                // que não passa por window.voltarParaIndex.
+            }
+
+            // Se o splash já foi exibido nesta sessão, remove logo no carregamento normal
+            if (sessionStorage.getItem('splashExibido') === 'true') {
+                removerSplashInstantaneo();
+            }
+
+            // Listener para o bfcache (Safari/iPhone) e navegação normal (voltar de criaranuncios, vitrine, etc.)
+            window.addEventListener('pageshow', (event) => {
+                // Dispara tanto no bfcache quanto na navegação normal de volta
+                if (event.persisted || window.performance.navigation.type === 2) {
+                    removerSplashInstantaneo();
+
+                    // ── Restaura o estado visual de acordo com o modo salvo ──────
+                    const modoRestaurado = sessionStorage.getItem('pedeai_mode') || 'products';
+
+                    const mainHeader      = document.getElementById('dynamicHeader');
+                    const featuredStrip   = document.getElementById('featuredStrip');
+                    const chipContainer   = document.getElementById('chipContainer');
+                    const gridProdutos    = document.getElementById('products-container');
+                    const classifiedsRoot = document.getElementById('classifieds-root');
+                    const navVender       = document.getElementById('nav-vender');
+
+                    if (modoRestaurado === 'classifieds') {
+                        // Garante que o módulo de anúncios esteja visível e o resto oculto
+                        if (mainHeader)      mainHeader.style.display      = 'none';
+                        if (featuredStrip)   featuredStrip.style.display   = 'none';
+                        if (chipContainer)   chipContainer.style.display   = 'none';
+                        if (gridProdutos)    gridProdutos.style.display    = 'none';
+                        if (classifiedsRoot) classifiedsRoot.style.display = 'block';
+                        if (navVender)       navVender.style.display       = 'flex';
+                    } else {
+                        // Garante que products/gourmet estejam visíveis e classifieds oculto
+                        if (mainHeader)      mainHeader.style.display      = 'block';
+                        if (featuredStrip)   featuredStrip.style.display   = 'block';
+                        if (chipContainer)   chipContainer.style.display   = 'block';
+                        if (gridProdutos)    gridProdutos.style.display    = 'block';
+                        if (classifiedsRoot) classifiedsRoot.style.display = 'none';
+                        if (navVender)       navVender.style.display       = 'none';
+
+                        // Restaura o grid do DOM cache se disponível (bfcache path)
+                        if (event.persisted || window.performance.navigation.type === 2) {
+                            const domCache = sessionStorage.getItem('pedeai_dom_cache');
+                            const grid = document.getElementById('grid-produtos');
+                            if (domCache && grid) {
+                                grid.innerHTML = domCache;
+                                // Reaplica src transformado em todos os vídeos restaurados do cache
+                                grid.querySelectorAll('video').forEach(function(video) {
+                                    const rawSrc = video.getAttribute('src') || video.getAttribute('data-src');
+                                    if (rawSrc && rawSrc.includes('cloudinary.com/video/upload')) {
+                                        let transformedSrc = rawSrc;
+                                        if (!rawSrc.includes('f_auto') && !rawSrc.includes('q_auto') && !rawSrc.includes('w_720')) {
+                                            transformedSrc = rawSrc.replace('/video/upload/', '/video/upload/w_720,c_limit,f_auto,q_auto:eco,vc_auto/');
+                                        }
+                                        video.setAttribute('src', transformedSrc);
+                                    }
+                                });
+                                const carouselCache = sessionStorage.getItem('pedeai_carousel_cache');
+                                const track = document.getElementById('carouselTrack');
+                                if (carouselCache && track) track.innerHTML = carouselCache;
+                                const scrollPos = sessionStorage.getItem('pedeai_scroll');
+                                if (scrollPos) window.scrollTo(0, parseInt(scrollPos));
+                            }
+                        }
+                    }
+
+                    // Sincroniza o botão ativo da nav com o modo salvo
+                    document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+                    const navAtivo = document.getElementById(`nav-${modoRestaurado}`);
+                    if (navAtivo) navAtivo.classList.add('active');
+                    document.body.className = 'mode-' + modoRestaurado;
+
+                    // Atualiza a cor da barra de status (meta tag theme-color) imediatamente
+                    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+                    if (themeColorMeta) {
+                        let newColor = '#ee4d2d';
+                        if (modoRestaurado === 'restaurants') newColor = '#ea1d2c';
+                        if (modoRestaurado === 'classifieds') newColor = '#0077ff';
+                        themeColorMeta.setAttribute('content', newColor);
+                    }
+
+                    window.IosOverlayManager?.hideAll();
+                }
+            });
+        })();
+    </script>
+    <div id="filter-overlay" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:#ffffff; align-items:center; justify-content:center; z-index:999999;">
+    <div style="display:flex; gap:10px; align-items:center;">
+        <span style="width:10px;height:10px;border-radius:50%;background:#ee4d2d;display:inline-block;animation:fd 0.8s ease-in-out infinite;"></span>
+        <span style="width:10px;height:10px;border-radius:50%;background:#ee4d2d;display:inline-block;animation:fd 0.8s ease-in-out 0.25s infinite;"></span>
+        <span style="width:10px;height:10px;border-radius:50%;background:#ee4d2d;display:inline-block;animation:fd 0.8s ease-in-out 0.5s infinite;"></span>
+    </div>
+</div>
+<style>
+@keyframes fd { 0%,100%{opacity:0.15;transform:scale(0.75)} 50%{opacity:1;transform:scale(1.25)} }
+</style>
+<script>
+let deferredPrompt;
+const installContainer = document.getElementById('install-container');
+const btnInstall = document.getElementById('btnInstall');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installContainer.style.display = 'block';
+});
+
+btnInstall.addEventListener('click', () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choiceResult) => {
+      if (choiceResult.outcome === 'accepted') {
+        installContainer.style.display = 'none';
+      }
+      deferredPrompt = null;
+    });
+  }
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js')
+      .then(reg => console.log('SW registrado:', reg.scope))
+      .catch(err => console.error('Erro no SW:', err));
+  });
+
+  // Sem isto, clients.claim() no service-worker.js assume o controle das
+  // próximas requisições, mas o index.js que já está executando na página
+  // aberta continua sendo o código antigo até uma navegação real acontecer.
+  // Recarrega uma única vez assim que o novo SW assume o controle.
+  let swJaRecarregou = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (swJaRecarregou) return;
+    swJaRecarregou = true;
+    window.location.reload();
+  });
+}
+</script>
+</body>
+</html>

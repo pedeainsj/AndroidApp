@@ -1,0 +1,7 @@
+node_modules/
+.gradle/
+build/
+.idea/
+*.iml
+www/www/
+www/private.key
